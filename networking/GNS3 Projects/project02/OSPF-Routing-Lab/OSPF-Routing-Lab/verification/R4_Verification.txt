@@ -1,0 +1,68 @@
+R4#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0         10.0.0.18       YES NVRAM  up                    up      
+GigabitEthernet0/1         10.0.0.10       YES NVRAM  up                    up      
+GigabitEthernet0/2         10.0.0.14       YES NVRAM  up                    up      
+GigabitEthernet0/3         unassigned      YES NVRAM  administratively down down    
+Loopback0                  192.168.50.1    YES NVRAM  up                    up      
+Loopback1                  192.168.60.1    YES NVRAM  up                    up      
+R4#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+3.3.3.3           0   FULL/  -        00:00:31    10.0.0.17       GigabitEthernet0/0
+1.1.1.1           0   FULL/  -        00:00:31    10.0.0.13       GigabitEthernet0/2
+2.2.2.2           0   FULL/  -        00:00:32    10.0.0.9        GigabitEthernet0/1
+R4#show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          10    0               192.168.50.1/24    1     LOOP  0/0
+Lo1          10    0               192.168.60.1/24    1     LOOP  0/0
+Gi0/0        10    0               10.0.0.18/30       10    P2P   1/1
+Gi0/2        10    0               10.0.0.14/30       30    P2P   1/1
+Gi0/1        10    0               10.0.0.10/30       20    P2P   1/1
+R4#show ip ospf database
+
+            OSPF Router with ID (4.4.4.4) (Process ID 10)
+
+Router Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+1.1.1.1         1.1.1.1         402         0x8000001C 0x002AFF 6
+2.2.2.2         2.2.2.2         136         0x80000012 0x000DBD 8
+3.3.3.3         3.3.3.3         522         0x80000013 0x00CCF4 6
+4.4.4.4         4.4.4.4         329         0x80000014 0x00A598 8
+R4#show ip route ospf 
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 8 subnets, 2 masks
+O        10.0.0.0/30 [110/30] via 10.0.0.17, 00:37:44, GigabitEthernet0/0
+                     [110/30] via 10.0.0.9, 00:37:44, GigabitEthernet0/1
+O        10.0.0.4/30 [110/20] via 10.0.0.17, 08:13:06, GigabitEthernet0/0
+      192.168.10.0/32 is subnetted, 1 subnets
+O        192.168.10.1 [110/31] via 10.0.0.17, 00:37:44, GigabitEthernet0/0
+                      [110/31] via 10.0.0.13, 08:13:06, GigabitEthernet0/2
+                      [110/31] via 10.0.0.9, 00:37:44, GigabitEthernet0/1
+      192.168.20.0/32 is subnetted, 1 subnets
+O        192.168.20.1 [110/31] via 10.0.0.17, 00:37:44, GigabitEthernet0/0
+                      [110/31] via 10.0.0.13, 08:13:06, GigabitEthernet0/2
+                      [110/31] via 10.0.0.9, 00:37:44, GigabitEthernet0/1
+      192.168.30.0/32 is subnetted, 1 subnets
+O        192.168.30.1 [110/21] via 10.0.0.17, 05:04:44, GigabitEthernet0/0
+                      [110/21] via 10.0.0.9, 05:04:44, GigabitEthernet0/1
+      192.168.40.0/32 is subnetted, 1 subnets
+O        192.168.40.1 [110/21] via 10.0.0.17, 05:04:44, GigabitEthernet0/0
+                      [110/21] via 10.0.0.9, 05:04:44, GigabitEthernet0/1
+      192.168.70.0/32 is subnetted, 1 subnets
+O        192.168.70.1 [110/11] via 10.0.0.17, 08:13:06, GigabitEthernet0/0
+      192.168.80.0/32 is subnetted, 1 subnets
+O        192.168.80.1 [110/11] via 10.0.0.17, 08:13:06, GigabitEthernet0/0
+

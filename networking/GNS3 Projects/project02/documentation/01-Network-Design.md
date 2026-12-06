@@ -1,6 +1,10 @@
 # Topology and addressing
 
-![EVE-NG topology](../topology/EVE-NG-Topology.png)
+<div align="center">
+  <img src="topology/EVE-NG-Topology.png"
+       alt="OSPF Topology"
+       width="950">
+</div>
 
 For now I am keeping everything in Area 0. All five Ethernet links use the OSPF point-to-point network type. The costs are manually configured in both directions so I can calculate the expected paths and compare them with the routing table.
 

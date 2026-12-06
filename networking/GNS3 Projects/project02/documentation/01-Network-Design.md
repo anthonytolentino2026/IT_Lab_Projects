@@ -1,7 +1,7 @@
 # Topology and addressing
 
 <div align="center">
-  <img src="topology/EVE-NG-Topology.png"
+  <img src="/networking/GNS3 Projects/project02/topology/EVE-NG-Topology.png"
        alt="OSPF Topology"
        width="950">
 </div>

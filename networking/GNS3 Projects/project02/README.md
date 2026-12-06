@@ -2,7 +2,11 @@
 
 I'm studying for CCNP Enterprise and working through OSPF using four Cisco IOSv routers. For this lab I wanted to go beyond checking whether the neighbors are FULL and whether a ping works. I wanted to understand why a particular route is installed, and what actually changes in the database when a router goes down.
 
-![Lab topology](topology/EVE-NG-Topology.png)
+<div align="center">
+  <img src="topology/EVE-NG-Topology.png"
+       alt="OSPF Topology"
+       width="950">
+</div>
 
 ## A few things I investigated
 

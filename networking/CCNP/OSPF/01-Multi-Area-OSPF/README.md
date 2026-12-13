@@ -1,7 +1,5 @@
 # Multi-Area OSPF — CCNP Enterprise Lab
 
-**Environment:** EVE-NG · Cisco IOS · OSPFv2
-
 ## Table of contents
 
 - [1. Introduction](#section-1)

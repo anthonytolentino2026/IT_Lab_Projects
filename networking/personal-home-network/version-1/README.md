@@ -206,12 +206,6 @@ There is no established configuration backup procedure. I accept this risk in th
 | Monitoring       | Confirm active SNMP items, security level and triggers.                      |
 | Recovery         | Record firmware versions and configuration recovery procedure.               |
 
-### Revision history
-
-| Version | Date        | Description                                                                     |
-|---------|-------------|---------------------------------------------------------------------------------|
-| 1.0     | 01 Jan 2027 | Initial architecture and implementation baseline; expanded technical narrative. |
-
 ### Evidence and scope
 
 This document is based on the owner-supplied Version 1 topology, FortiGate interface and policy screenshots, Omada port configuration screenshot, and implementation interview. Screenshots represent captured configuration states rather than live verification. No new configuration changes were performed.

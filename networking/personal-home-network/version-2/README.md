@@ -1,10 +1,9 @@
-# Home Network Infrastructure — Version 2
-
+# Personal Home Network
 > Personal infrastructure project | Multi-vendor routing, remote access and network operations
 
 ## Overview
 
-Version 2 is an evolution of my existing home infrastructure rather than a complete redesign. I introduced MikroTik at the network edge primarily to implement Back to Home (BTH) VPN and to gain practical experience with RouterOS. I retained the FortiGate 60D as the internal Layer 3 gateway and firewall, allowing me to extend the network without replacing the existing VLAN architecture.
+Redesigning my home network while keeping the existing infrastructure running while implementing new device and a minimal configuration changes. I introduced MikroTik at the network edge primarily to implement Back to Home (BTH) VPN and to gain practical experience with RouterOS. I retained the FortiGate 60D as the internal Layer 3 gateway and firewall, allowing me to extend the network without replacing the existing VLAN architecture.
 
 The interesting part of this migration was not simply getting another router online. It was establishing how two different vendors exchange routing information, how their firewall implementations affect protocol operation, and how NAT changes the visibility of traffic across security boundaries. I wanted the infrastructure to remain usable as a home network while providing a real environment for investigating those behaviors.
 
@@ -24,7 +23,7 @@ The interesting part of this migration was not simply getting another router onl
 | Proxmox VE Node 1 | On-demand virtualization lab |
 | TrueNAS | Network storage |
 
-In Version 1, the FortiGate combined the WAN edge and internal gateway roles. Version 2 introduces a dedicated routed transit between the edge and the internal firewall. This keeps the existing client gateways intact while allowing the edge router to handle remote access and upstream routing.
+The Previous version, the FortiGate combined the WAN edge and internal gateway roles. This one introduces a dedicated routed transit between the edge and the internal firewall. This keeps the existing client gateways intact while allowing the edge router to handle remote access and upstream routing.
 
 ```mermaid
 flowchart TD

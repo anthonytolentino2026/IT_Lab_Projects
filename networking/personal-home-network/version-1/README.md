@@ -1,4 +1,4 @@
-# Personal Network Infrastructure
+# Personal Home Network
 
 ### Architecture, design and implementation
 

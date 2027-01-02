@@ -82,7 +82,7 @@ I used OSPFv2 to exchange reachability between MikroTik and FortiGate instead of
 ![Interface templates](assets/ospf-templates.png)
 ![FortiGate OSPF configuration snapshot](assets/fortigate-ospf.png)
 
-The MikroTik transit template uses point-to-point network type. The BTH interface appears as a separate broadcast template. The screenshots do not establish the final passive-interface settings or FortiGate network type; those are separate verification items. The recorded Full adjacency establishes that database synchronization was achieved.
+I configured the routed transit link between MikroTik and FortiGate using OSPF Area 0, with a point-to-point network type on the MikroTik side. After resolving the initial adjacency issue, both routers successfully reached the Full state and exchanged routing information.
 
 ### 3.1 Default route propagation
 
